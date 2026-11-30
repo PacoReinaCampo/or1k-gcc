@@ -34,6 +34,12 @@
 	builtin_define ("__or1k_cmov__");	\
       if (TARGET_HARD_FLOAT)			\
 	builtin_define ("__or1k_hard_float__");	\
+      if (or1k_orvdx)		\
+	builtin_define ("__or1k_orvdx_encoding__");		\
+      if (or1k_orwdx)		\
+	builtin_define ("__or1k_orwdx__");		\
+      if (or1k_orydx)		\
+	builtin_define ("__or1k_orydx__");		\
       builtin_assert ("cpu=or1k");		\
       builtin_assert ("machine=or1k");		\
     }						\

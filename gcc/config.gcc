@@ -480,6 +480,7 @@ nvptx-*-*)
 	;;
 or1k*-*-*)
 	cpu_type=or1k
+	extra_headers="or1k-wdx.h or1k-ydx.h"
 	;;
 powerpc*-*-*)
 	cpu_type=rs6000

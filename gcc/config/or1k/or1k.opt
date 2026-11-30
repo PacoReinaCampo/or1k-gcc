@@ -114,3 +114,16 @@ Target RejectNegative Mask(SHFTIMM)
 Enable generation of shift with immediate (l.srai, l.srli, l.slli) instructions.
 By default extra instructions will be generated to store the immediate to a
 register first.
+
+morvdx
+Target Var(or1k_orvdx) Init(0)
+Expose OpenRISC vector instruction encodings to inline assembly.  The
+32-bit target has no ORVDX execution ABI.
+
+morwdx
+Target Var(or1k_orwdx) Init(0)
+Enable the OpenRISC ORWDX32 packed-matrix intrinsics in <or1k-wdx.h>.
+
+morydx
+Target Var(or1k_orydx) Init(0)
+Enable the OpenRISC ORYDX32 tensor job intrinsics in <or1k-ydx.h>.
