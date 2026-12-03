@@ -126,4 +126,4 @@ Enable the OpenRISC ORWDX32 packed-matrix intrinsics in <or1k-wdx.h>.
 
 morydx
 Target Var(or1k_orydx) Init(0)
-Enable the OpenRISC ORYDX32 tensor job intrinsics in <or1k-ydx.h>.
+Enable the OpenRISC ORYDX32 packed-tensor and job intrinsics in <or1k-ydx.h>.

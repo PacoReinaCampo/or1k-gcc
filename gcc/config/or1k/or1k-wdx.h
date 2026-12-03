@@ -142,6 +142,65 @@ __OR1K_MATRIX_BINARY (xor, "xor")
 #undef __OR1K_MATRIX_BINARY
 #undef __OR1K_MATRIX_UNARY
 #undef __OR1K_MATRIX_ACC
+
+static __inline__ void
+__or1k_lw_cust1 (void)
+{
+  __asm__ volatile ("lw.cust1" ::: "memory");
+}
+
+static __inline__ void
+__or1k_lw_cust2 (void)
+{
+  __asm__ volatile ("lw.cust2" ::: "memory");
+}
+
+static __inline__ void
+__or1k_lw_cust3 (void)
+{
+  __asm__ volatile ("lw.cust3" ::: "memory");
+}
+
+static __inline__ void
+__or1k_lw_cust4 (void)
+{
+  __asm__ volatile ("lw.cust4" ::: "memory");
+}
+
+enum __or1k_matrix_status
+{
+  __OR1K_MATRIX_PENDING,
+  __OR1K_MATRIX_SUCCESS,
+  __OR1K_MATRIX_AGENT_FAULT,
+  __OR1K_MATRIX_INVALID_ID
+};
+
+static __inline__ unsigned int
+__or1k_lw_launch (const void *__descriptor)
+{
+  unsigned int __job;
+  __asm__ volatile ("lw.launch %0,%1" : "=r" (__job) : "r" (__descriptor)
+		    : "memory");
+  return __job;
+}
+
+static __inline__ unsigned int
+__or1k_lw_poll (unsigned int __job)
+{
+  unsigned int __status;
+  __asm__ volatile ("lw.poll %0,%1" : "=r" (__status) : "r" (__job));
+  return __status;
+}
+
+static __inline__ unsigned int
+__or1k_lw_wait (unsigned int __job)
+{
+  unsigned int __status;
+  __asm__ volatile ("lw.wait %0,%1" : "=r" (__status) : "r" (__job)
+		    : "memory");
+  return __status;
+}
+
 #endif /* __or1k_orwdx__ */
 
 #endif /* GCC_OR1K_WDX_H */

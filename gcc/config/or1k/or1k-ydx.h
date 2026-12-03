@@ -1,4 +1,4 @@
-/* OpenRISC tensor job intrinsics.
+/* OpenRISC packed-tensor and job intrinsics.
 
    This file is part of GCC.
 
@@ -53,6 +53,153 @@ __or1k_ly_wait (unsigned int __job)
   __asm__ volatile ("ly.wait %0,%1" : "=r" (__status) : "r" (__job)
                     : "memory");
   return __status;
+}
+
+typedef unsigned int __or1k_tensor_t;
+
+#define __OR1K_TENSOR_BINARY(FN, MNEMONIC)                          \
+  static __inline__ __or1k_tensor_t                                \
+  __or1k_ly_ ## FN (__or1k_tensor_t __a, __or1k_tensor_t __b)        \
+  {                                                                \
+    __or1k_tensor_t __d;                                           \
+    __asm__ ("ly." MNEMONIC " %0,%1,%2"                            \
+	     : "=r" (__d) : "r" (__a), "r" (__b));                    \
+    return __d;                                                    \
+  }
+
+#define __OR1K_TENSOR_UNARY(FN, MNEMONIC)                           \
+  static __inline__ __or1k_tensor_t                                \
+  __or1k_ly_ ## FN (__or1k_tensor_t __a)                             \
+  {                                                                \
+    __or1k_tensor_t __d;                                           \
+    __asm__ ("ly." MNEMONIC " %0,%1" : "=r" (__d) : "r" (__a));       \
+    return __d;                                                    \
+  }
+
+#define __OR1K_TENSOR_ACC(FN, MNEMONIC)                             \
+  static __inline__ __or1k_tensor_t                                \
+  __or1k_ly_ ## FN (__or1k_tensor_t __d, __or1k_tensor_t __a,         \
+		    __or1k_tensor_t __b)                           \
+  {                                                                \
+    __asm__ ("ly." MNEMONIC " %0,%1,%2"                            \
+	     : "+r" (__d) : "r" (__a), "r" (__b));                    \
+    return __d;                                                    \
+  }
+
+__OR1K_TENSOR_BINARY (all_eq_b, "all_eq.b")
+__OR1K_TENSOR_BINARY (all_eq_h, "all_eq.h")
+__OR1K_TENSOR_BINARY (all_ge_b, "all_ge.b")
+__OR1K_TENSOR_BINARY (all_ge_h, "all_ge.h")
+__OR1K_TENSOR_BINARY (all_gt_b, "all_gt.b")
+__OR1K_TENSOR_BINARY (all_gt_h, "all_gt.h")
+__OR1K_TENSOR_BINARY (all_le_b, "all_le.b")
+__OR1K_TENSOR_BINARY (all_le_h, "all_le.h")
+__OR1K_TENSOR_BINARY (all_lt_b, "all_lt.b")
+__OR1K_TENSOR_BINARY (all_lt_h, "all_lt.h")
+__OR1K_TENSOR_BINARY (all_ne_b, "all_ne.b")
+__OR1K_TENSOR_BINARY (all_ne_h, "all_ne.h")
+__OR1K_TENSOR_BINARY (any_eq_b, "any_eq.b")
+__OR1K_TENSOR_BINARY (any_eq_h, "any_eq.h")
+__OR1K_TENSOR_BINARY (any_ge_b, "any_ge.b")
+__OR1K_TENSOR_BINARY (any_ge_h, "any_ge.h")
+__OR1K_TENSOR_BINARY (any_gt_b, "any_gt.b")
+__OR1K_TENSOR_BINARY (any_gt_h, "any_gt.h")
+__OR1K_TENSOR_BINARY (any_le_b, "any_le.b")
+__OR1K_TENSOR_BINARY (any_le_h, "any_le.h")
+__OR1K_TENSOR_BINARY (any_lt_b, "any_lt.b")
+__OR1K_TENSOR_BINARY (any_lt_h, "any_lt.h")
+__OR1K_TENSOR_BINARY (any_ne_b, "any_ne.b")
+__OR1K_TENSOR_BINARY (any_ne_h, "any_ne.h")
+__OR1K_TENSOR_BINARY (add_b, "add.b")
+__OR1K_TENSOR_BINARY (add_h, "add.h")
+__OR1K_TENSOR_BINARY (adds_b, "adds.b")
+__OR1K_TENSOR_BINARY (adds_h, "adds.h")
+__OR1K_TENSOR_BINARY (addu_b, "addu.b")
+__OR1K_TENSOR_BINARY (addu_h, "addu.h")
+__OR1K_TENSOR_BINARY (addus_b, "addus.b")
+__OR1K_TENSOR_BINARY (addus_h, "addus.h")
+__OR1K_TENSOR_BINARY (and, "and")
+__OR1K_TENSOR_BINARY (avg_b, "avg.b")
+__OR1K_TENSOR_BINARY (avg_h, "avg.h")
+__OR1K_TENSOR_BINARY (cmp_eq_b, "cmp_eq.b")
+__OR1K_TENSOR_BINARY (cmp_eq_h, "cmp_eq.h")
+__OR1K_TENSOR_BINARY (cmp_ge_b, "cmp_ge.b")
+__OR1K_TENSOR_BINARY (cmp_ge_h, "cmp_ge.h")
+__OR1K_TENSOR_BINARY (cmp_gt_b, "cmp_gt.b")
+__OR1K_TENSOR_BINARY (cmp_gt_h, "cmp_gt.h")
+__OR1K_TENSOR_BINARY (cmp_le_b, "cmp_le.b")
+__OR1K_TENSOR_BINARY (cmp_le_h, "cmp_le.h")
+__OR1K_TENSOR_BINARY (cmp_lt_b, "cmp_lt.b")
+__OR1K_TENSOR_BINARY (cmp_lt_h, "cmp_lt.h")
+__OR1K_TENSOR_BINARY (cmp_ne_b, "cmp_ne.b")
+__OR1K_TENSOR_BINARY (cmp_ne_h, "cmp_ne.h")
+__OR1K_TENSOR_ACC (madds_h, "madds.h")
+__OR1K_TENSOR_BINARY (max_b, "max.b")
+__OR1K_TENSOR_BINARY (max_h, "max.h")
+__OR1K_TENSOR_BINARY (merge_b, "merge.b")
+__OR1K_TENSOR_BINARY (merge_h, "merge.h")
+__OR1K_TENSOR_BINARY (min_b, "min.b")
+__OR1K_TENSOR_BINARY (min_h, "min.h")
+__OR1K_TENSOR_ACC (msubs_h, "msubs.h")
+__OR1K_TENSOR_BINARY (muls_h, "muls.h")
+__OR1K_TENSOR_BINARY (nand, "nand")
+__OR1K_TENSOR_BINARY (nor, "nor")
+__OR1K_TENSOR_BINARY (or, "or")
+__OR1K_TENSOR_BINARY (pack_b, "pack.b")
+__OR1K_TENSOR_BINARY (pack_h, "pack.h")
+__OR1K_TENSOR_BINARY (packs_b, "packs.b")
+__OR1K_TENSOR_BINARY (packs_h, "packs.h")
+__OR1K_TENSOR_BINARY (packus_b, "packus.b")
+__OR1K_TENSOR_BINARY (packus_h, "packus.h")
+__OR1K_TENSOR_BINARY (perm_n, "perm.n")
+__OR1K_TENSOR_BINARY (rl_b, "rl.b")
+__OR1K_TENSOR_BINARY (rl_h, "rl.h")
+__OR1K_TENSOR_BINARY (sll_b, "sll.b")
+__OR1K_TENSOR_BINARY (sll_h, "sll.h")
+__OR1K_TENSOR_BINARY (sll, "sll")
+__OR1K_TENSOR_BINARY (srl_b, "srl.b")
+__OR1K_TENSOR_BINARY (srl_h, "srl.h")
+__OR1K_TENSOR_BINARY (sra_b, "sra.b")
+__OR1K_TENSOR_BINARY (sra_h, "sra.h")
+__OR1K_TENSOR_BINARY (srl, "srl")
+__OR1K_TENSOR_BINARY (sub_b, "sub.b")
+__OR1K_TENSOR_BINARY (sub_h, "sub.h")
+__OR1K_TENSOR_BINARY (subs_b, "subs.b")
+__OR1K_TENSOR_BINARY (subs_h, "subs.h")
+__OR1K_TENSOR_BINARY (subu_b, "subu.b")
+__OR1K_TENSOR_BINARY (subu_h, "subu.h")
+__OR1K_TENSOR_BINARY (subus_b, "subus.b")
+__OR1K_TENSOR_BINARY (subus_h, "subus.h")
+__OR1K_TENSOR_UNARY (unpack_b, "unpack.b")
+__OR1K_TENSOR_UNARY (unpack_h, "unpack.h")
+__OR1K_TENSOR_BINARY (xor, "xor")
+
+#undef __OR1K_TENSOR_BINARY
+#undef __OR1K_TENSOR_UNARY
+#undef __OR1K_TENSOR_ACC
+
+static __inline__ void
+__or1k_ly_cust1 (void)
+{
+  __asm__ volatile ("ly.cust1" ::: "memory");
+}
+
+static __inline__ void
+__or1k_ly_cust2 (void)
+{
+  __asm__ volatile ("ly.cust2" ::: "memory");
+}
+
+static __inline__ void
+__or1k_ly_cust3 (void)
+{
+  __asm__ volatile ("ly.cust3" ::: "memory");
+}
+
+static __inline__ void
+__or1k_ly_cust4 (void)
+{
+  __asm__ volatile ("ly.cust4" ::: "memory");
 }
 
 #endif /* __or1k_orydx__ */
